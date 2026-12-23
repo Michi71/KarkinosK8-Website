@@ -28,6 +28,14 @@
 <div><h1>Karkinos K8</h1><p>A wavetable synthesizer for iPad and Mac. Three oscillators, two filters, and a matrix in which almost everything can move everything else.</p><p class="state">In preparation for the App Store</p></div>
 <img class="crab" src="img/crab.svg" width="900" height="900" alt="">
 </div><div class="wrap"><img src="img/panel-1200.webp" srcset="img/panel-2400.webp 2400w, img/panel-1200.webp 1200w" sizes="min(90vw, 1200px)" width="2400" height="1350" alt="The panel of Karkinos K8: three oscillators with their knobs, the waves of two of them on a display, the strip of modulation sources and the keyboard" class="panel"></div></div>
+<section class="hear"><div class="wrap"><div class="say"><h2>Hear it</h2><p>“Ebb and Orbit”, three and a half minutes. The lead, the sequences, the drums and even the sea come from Karkinos K8 and its factory presets. The lines follow the sound, low notes on the left.</p></div>
+<div class="demo" data-sound="audio/ebb-and-orbit.bin" data-length="221" data-parts="[[0, &quot;The shore&quot;, &quot;Shoreline, Phaser Strings, Whistling Alley, Far Thunder&quot;], [24.8, &quot;The sequencer opens&quot;, &quot;Sequence Pick, Long Boom, Sodium Lanes, Six Stage Strings&quot;], [57.9, &quot;The theme&quot;, &quot;Velvet Lever, Night Field Pluck, Copper Soloist&quot;], [91.0, &quot;The second theme&quot;, &quot;Cloud Choir, Velvet Lever, Thread of Silver&quot;], [107.6, &quot;Weightless&quot;, &quot;Aether Hand, Lights On The River, Frozen Goblet, Countdown Riser&quot;], [124.1, &quot;The theme, a tone higher&quot;, &quot;Velvet Lever, Sixteenth Cathedral, Thread of Silver, Copper Soloist&quot;], [157.2, &quot;The second theme returns&quot;, &quot;Velvet Lever, Cloud Choir, Aether Hand&quot;], [173.8, &quot;The theme, a last time&quot;, &quot;Velvet Lever, Sixteenth Cathedral, Night Field Pluck&quot;], [190.3, &quot;The machines run down&quot;, &quot;Sequence Pick, Phaser Strings, Whistling Alley, Shoreline&quot;]]">
+<canvas class="field" aria-hidden="true"></canvas>
+<div class="strip"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="221" step="1" value="0" aria-label="Position in the song"></div>
+<div class="desk"><button type="button" aria-label="Play the demo song" data-play="Play the demo song" data-pause="Pause the demo song"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="go" d="M7 4v16l13-8z"/><path class="halt" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<p><strong class="now"></strong><span>Presets: <span class="names" translate="no"></span></span></p><span class="clock"></span></div>
+<audio src="audio/ebb-and-orbit.mp3" preload="none" controls></audio>
+</div></div></section>
 <section class="feature"><div class="wrap"><div class="say"><h2>Waves you can bend</h2><p>Fifty wavetables, all computed from formulas, morph from wave to wave. Four Shapers bend them further: FM, sync, pulse width, stacks of five, or a line you draw yourself. The display shows the result.</p></div>
 <div class="wide" tabindex="0" role="group" aria-label="Waves you can bend"><img src="img/shapers-900.webp" srcset="img/shapers-1800.webp 1800w, img/shapers-900.webp 900w" sizes="(max-width:620px) 760px, min(90vw, 1200px)" width="1800" height="675" alt="The Shapers: the first one reads the wave along a drawn line, and the display beside it shows the new wave" class="panel" loading="lazy"></div></div></section>
 <section class="feature"><div class="wrap"><div class="say"><h2>Drag it onto a knob</h2><p>Take an envelope, an LFO, a macro or the pressure of your finger and drop it on the knob it should move. A small panel sets how far. Violet rings show how far each knob will travel, and a dot shows where it is now.</p></div>
@@ -51,5 +59,6 @@
 <a href="privacy.html">Privacy</a>
 <a href="legal.html">Legal notice</a>
 </nav></footer>
+<script src="demo.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 # Website zu Karkinos K8
 
 Startseite, Hilfe, Datenschutz und Impressum, auf Englisch (`docs/`) und Deutsch
-(`docs/de/`). Reines HTML und CSS: keine Cookies, kein JavaScript, nichts von
-fremden Servern.
+(`docs/de/`). HTML und CSS, dazu ein kleines Skript für den Player des
+Demo-Songs (`docs/demo.js`): keine Cookies, nichts von fremden Servern.
 
 ## Ändern
 
@@ -14,6 +14,13 @@ fremden Servern.
 
 Solange eine nötige Angabe fehlt, steht sie als markierte Lücke auf den Seiten,
 und die Seiten bitten Suchmaschinen, sie nicht aufzunehmen.
+
+## Demo-Song
+
+Der Song entsteht im Repo des Synths mit `tools/demo/make_voyage.py`. Danach
+hier `python3 make_demo.py ../WaveSynth/clips/voyage/mix.wav`: Das schreibt die
+MP3 und die Daten der Grafik nach `docs/audio/`. Die Abschnitte und die Presets
+dazu stehen in `build.py`.
 
 ## Vor dem Veröffentlichen
 

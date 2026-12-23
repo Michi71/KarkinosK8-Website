@@ -62,6 +62,50 @@ HEIGHT = {"panel": 1350, "shapers": 675, "modulation": 675, "ipad": 1103}
 
 # ---------------------------------------------------------------- the pages
 
+# The demo song: (second, part, presets heard first in it), the length in seconds
+DEMO_LENGTH = 221
+DEMO_PRESETS = [
+    (0, "Shoreline, Phaser Strings, Whistling Alley, Far Thunder"),
+    (24.8, "Sequence Pick, Long Boom, Sodium Lanes, Six Stage Strings"),
+    (57.9, "Velvet Lever, Night Field Pluck, Copper Soloist"),
+    (91.0, "Cloud Choir, Velvet Lever, Thread of Silver"),
+    (107.6, "Aether Hand, Lights On The River, Frozen Goblet, Countdown Riser"),
+    (124.1, "Velvet Lever, Sixteenth Cathedral, Thread of Silver, Copper Soloist"),
+    (157.2, "Velvet Lever, Cloud Choir, Aether Hand"),
+    (173.8, "Velvet Lever, Sixteenth Cathedral, Night Field Pluck"),
+    (190.3, "Sequence Pick, Phaser Strings, Whistling Alley, Shoreline"),
+]
+DEMO = {
+    "en": {
+        "title": "Hear it",
+        "text": "“Ebb and Orbit”, three and a half minutes. The lead, the sequences, the drums and even the sea come from Karkinos K8 and its factory presets. The lines follow the sound, low notes on the left.",
+        "play": "Play the demo song", "pause": "Pause the demo song", "seek": "Position in the song", "with": "Presets:",
+        "parts": ["The shore", "The sequencer opens", "The theme", "The second theme", "Weightless", "The theme, a tone higher",
+                  "The second theme returns", "The theme, a last time", "The machines run down"],
+    },
+    "de": {
+        "title": "So klingt Karkinos K8",
+        "text": "„Ebb and Orbit“, gut dreieinhalb Minuten. Die Solostimme, die Sequenzen, das Schlagzeug und sogar das Meer kommen aus Karkinos K8 und seinen Werkspresets. Die Linien folgen dem Klang, tiefe Töne stehen links.",
+        "play": "Demo-Song abspielen", "pause": "Demo-Song anhalten", "seek": "Stelle im Song", "with": "Presets:",
+        "parts": ["Am Ufer", "Der Sequencer öffnet sich", "Das Thema", "Das zweite Thema", "Schwerelos", "Das Thema, einen Ton höher",
+                  "Das zweite Thema kehrt zurück", "Das Thema, ein letztes Mal", "Die Maschinen laufen aus"],
+    },
+}
+
+
+def demo(lang):
+    t, up = DEMO[lang], "" if lang == "en" else "../"
+    parts = [[at, name, presets] for (at, presets), name in zip(DEMO_PRESETS, t["parts"], strict=True)]
+    return f'''<section class="hear"><div class="wrap"><div class="say"><h2>{t["title"]}</h2><p>{t["text"]}</p></div>
+<div class="demo" data-sound="{up}audio/ebb-and-orbit.bin" data-length="{DEMO_LENGTH}" data-parts="{html.escape(json.dumps(parts, ensure_ascii=False))}">
+<canvas class="field" aria-hidden="true"></canvas>
+<div class="strip"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="{DEMO_LENGTH}" step="1" value="0" aria-label="{t["seek"]}"></div>
+<div class="desk"><button type="button" aria-label="{t["play"]}" data-play="{t["play"]}" data-pause="{t["pause"]}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path class="go" d="M7 4v16l13-8z"/><path class="halt" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<p><strong class="now"></strong><span>{t["with"]} <span class="names" translate="no"></span></span></p><span class="clock"></span></div>
+<audio src="{up}audio/ebb-and-orbit.mp3" preload="none" controls></audio>
+</div></div></section>'''
+
+
 NAV = {
     "en": [("index", "The synth"), ("support", "Support"), ("privacy", "Privacy"), ("legal", "Legal notice")],
     "de": [("index", "Der Synth"), ("support", "Hilfe"), ("privacy", "Datenschutz"), ("legal", "Impressum")],
@@ -150,6 +194,7 @@ def home(lang):
 <div><h1>Karkinos K8</h1><p>{t["lead"]}</p>{state}</div>
 <img class="crab" src="{up}img/crab.svg" width="900" height="900" alt="">
 </div><div class="wrap">{image("panel", (2400, 1200), "min(90vw, 1200px)", t["panel"], lang, "panel", True)}</div></div>
+{demo(lang)}
 {features}
 <section class="plate"><div class="wrap ipad"><div><h2>{h}</h2>{"".join(f"<p>{p}</p>" for p in paragraphs)}</div>
 {image("ipad", (1600, 800), "(max-width:820px) 90vw, 740px", alt, lang)}</div></section>
@@ -203,7 +248,7 @@ def privacy(lang):
 <h3>Deleting it</h3><p>Delete a preset, on the iPad in the browser, on the Mac in its folder, and its file is gone. On the iPad, deleting the app removes everything it stored itself; songs in hosts, exported files and backups stay. On the Mac the folder Karkinos K8 in your Music folder and the settings of the app in your Library stay until you delete them.</p>
 <h3>What Apple may do</h3><p>Apple runs the App Store and handles the purchase; Apple’s own privacy policy applies there. If you have allowed your device to share analytics with app developers, Apple may pass on crash reports; they do not name you. A backup of your device holds your presets like any other file.</p>
 <h2>This website</h2>
-<p>This website sets no cookies, counts no visitors and loads nothing from other sites. Its fonts and pictures are stored with its pages.</p>
+<p>This website sets no cookies, counts no visitors and loads nothing from other sites. Its fonts, its pictures and the demo song are stored with its pages.</p>
 <p>It is hosted by GitHub Pages, a service of GitHub (GitHub, Inc., USA, or GitHub B.V., Netherlands). To deliver a page, GitHub’s servers receive your IP address, the page you asked for and what your browser sends with every request, and GitHub logs IP addresses for security. This data may be processed in the USA; GitHub takes part in the EU-U.S. Data Privacy Framework and also uses the EU’s standard contractual clauses. The legal basis is our legitimate interest in a website that works and is safe (Art. 6(1)(f) GDPR). More in <a href="{GITHUB}">GitHub’s privacy statement</a>.</p>
 <h2>When you write to us</h2>
 <p>We use your address and what you write only to answer you, and delete both when the matter is settled, unless the law requires us to keep them longer. The legal basis is Art. 6(1)(b) GDPR for questions about your purchase, otherwise Art. 6(1)(f) GDPR.</p>
@@ -222,7 +267,7 @@ def privacy(lang):
 <h3>Löschen</h3><p>Löschst du ein Preset, auf dem iPad im Browser, auf dem Mac in seinem Ordner, ist seine Datei weg. Auf dem iPad verschwindet mit der App alles, was sie selbst gespeichert hat; Songs in Hosts, exportierte Dateien und Backups bleiben. Auf dem Mac bleiben der Ordner Karkinos K8 in deinem Musikordner und die Einstellungen der App in deiner Library, bis du sie löschst.</p>
 <h3>Was Apple tun kann</h3><p>Apple betreibt den App Store und wickelt den Kauf ab; dort gilt die Datenschutzerklärung von Apple. Hast du deinem Gerät erlaubt, Analysen mit Entwicklern zu teilen, kann Apple Absturzberichte weitergeben; sie nennen deinen Namen nicht. Ein Backup deines Geräts enthält deine Presets wie jede andere Datei.</p>
 <h2>Diese Website</h2>
-<p>Diese Website setzt keine Cookies, zählt keine Besuche und lädt nichts von anderen Seiten nach. Schriften und Bilder liegen direkt bei den Seiten.</p>
+<p>Diese Website setzt keine Cookies, zählt keine Besuche und lädt nichts von anderen Seiten nach. Schriften, Bilder und der Demo-Song liegen direkt bei den Seiten.</p>
 <p>Sie wird bei GitHub Pages gehostet, einem Dienst von GitHub (GitHub, Inc., USA, oder GitHub B.V., Niederlande). Um eine Seite auszuliefern, erhalten die Server von GitHub deine IP-Adresse, die aufgerufene Seite und das, was dein Browser bei jeder Anfrage mitsendet; IP-Adressen protokolliert GitHub zur Sicherheit. Dabei können Daten in den USA verarbeitet werden; GitHub nimmt am EU-U.S. Data Privacy Framework teil und verwendet außerdem die Standardvertragsklauseln der EU. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Mehr steht in der <a href="{GITHUB}">Datenschutzerklärung von GitHub</a> (Englisch).</p>
 <h2>Wenn du uns schreibst</h2>
 <p>Wir verwenden deine Adresse und deine Nachricht nur, um dir zu antworten, und löschen beides, wenn die Sache erledigt ist, sofern wir es nicht gesetzlich länger aufbewahren müssen. Rechtsgrundlage ist bei Fragen zu deinem Kauf Art. 6 Abs. 1 lit. b DSGVO, sonst Art. 6 Abs. 1 lit. f DSGVO.</p>
@@ -276,6 +321,7 @@ def page(lang, name, make):
                 f'<meta property="og:image" content="{base}/img/share.jpg">\n')
     if MISSING:
         head += '<meta name="robots" content="noindex">\n'
+    script = f'<script src="{up}demo.js"></script>\n' if name == "index" else ""
     who = html.escape(SITE.get("name", "").strip()) or "Karkinos K8"
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
@@ -304,7 +350,7 @@ def page(lang, name, make):
 <footer><nav class="wrap" aria-label="{"More pages" if lang == "en" else "Weitere Seiten"}"><span>© 2026 {who}</span>
 {chr(10).join(links[1:])}
 </nav></footer>
-</body>
+{script}</body>
 </html>
 '''
 
